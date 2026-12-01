@@ -1,16 +1,15 @@
 server:
-  port: ${SERVER_PORT:8080}
-
+  port: ${PORT:${SERVER_PORT:8080}}
 spring:
   application:
     name: pms-backend
   config:
     import: optional:file:.env[.properties]
-  datasource:
-    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:pharmacy_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:}
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    datasource:
+      url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:pharmacy_db}?sslMode=REQUIRED&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+      username: ${DB_USERNAME:root}
+      password: ${DB_PASSWORD:}
+      driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: ${DDL_AUTO:update}
