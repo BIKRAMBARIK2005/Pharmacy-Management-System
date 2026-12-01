@@ -1,15 +1,21 @@
 server:
   port: ${PORT:${SERVER_PORT:8080}}
+
 spring:
   application:
     name: pms-backend
+
+  # Load local .env file when present; Render uses Dashboard environment variables.
   config:
     import: optional:file:.env[.properties]
-    datasource:
-      url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:pharmacy_db}?sslMode=REQUIRED&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
-      username: ${DB_USERNAME:root}
-      password: ${DB_PASSWORD:}
-      driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # IMPORTANT: datasource must be directly under spring, NOT under spring.config.
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:pharmacy_db}?sslMode=REQUIRED&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
   jpa:
     hibernate:
       ddl-auto: ${DDL_AUTO:update}
@@ -21,7 +27,8 @@ spring:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:MedCorePharmacyManagementSystemSuperSecretKey2026ForJWTSigning!}
+    # Set JWT_SECRET in Render and in your local .env file.
+    secret: ${JWT_SECRET}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
