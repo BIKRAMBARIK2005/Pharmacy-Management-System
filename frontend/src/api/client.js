@@ -20,10 +20,14 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401 && !error.config?.url?.includes('/auth/login')) {
-      sessionStorage.removeItem('pms_token');
-      window.dispatchEvent(new Event('pms:unauthorized'));
-    }
+            const isLoginOrRegisterRequest = ['/auth/login', '/auth/register'].some(
+            (endpoint) => error.config?.url?.includes(endpoint)
+        );
+
+        if (error.response?.status === 401 && !isLoginOrRegisterRequest) {
+            sessionStorage.removeItem('pms_token');
+            window.dispatchEvent(new Event('pms:unauthorized'));
+        }
     return Promise.reject(error);
   }
 );
